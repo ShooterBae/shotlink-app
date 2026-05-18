@@ -1,0 +1,127 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("client") // "client" or "creative"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Client fields
+  clientProfile ClientProfile?
+
+  // Creative fields
+  creativeProfile CreativeProfile?
+
+  // Bookings
+  clientBookings   Booking[] @relation("ClientBookings")
+  creativeBookings Booking[] @relation("CreativeBookings")
+
+  // Messages
+  sentMessages     Message[] @relation("SentMessages")
+  receivedMessages Message[] @relation("ReceivedMessages")
+}
+
+model ClientProfile {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  bio           String?
+  profileImage  String?
+  phone         String?
+  location      String?
+  bookingCount  Int     @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model CreativeProfile {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  bio              String?
+  profileImage     String?
+  phone            String?
+  location         String?
+  latitude         Float?
+  longitude        Float?
+  hourlyRate       Float   @default(150)
+  services         String[] @default(["Photography", "Videography"])
+  portfolio        String[] @default([])
+  rating           Float   @default(5.0)
+  reviewCount      Int     @default(0)
+  verified         Boolean @default(false)
+  premiumTier      String  @default("standard") // "standard" or "premium"
+  bookingCount     Int     @default(0)
+  totalEarnings    Float   @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  reviews Review[]
+}
+
+model Booking {
+  id        String   @id @default(cuid())
+  clientId  String
+  creativeId String
+  client    User     @relation("ClientBookings", fields: [clientId], references: [id], onDelete: Cascade)
+  creative  User     @relation("CreativeBookings", fields: [creativeId], references: [id], onDelete: Cascade)
+
+  serviceType  String // "Photography", "Videography", etc.
+  location     String
+  date         DateTime
+  duration     Int      // in hours
+  rate         Float
+  totalPrice   Float
+  status       String   @default("pending") // "pending", "confirmed", "completed", "cancelled"
+  notes        String?
+  paymentStatus String  @default("pending") // "pending", "paid", "refunded"
+  stripePaymentId String?
+
+  messages Message[]
+  review   Review?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  bookingId String
+  booking   Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  senderId   String
+  sender     User     @relation("SentMessages", fields: [senderId], references: [id], onDelete: Cascade)
+  receiverId String
+  receiver   User     @relation("ReceivedMessages", fields: [receiverId], references: [id], onDelete: Cascade)
+
+  content   String
+  createdAt DateTime @default(now())
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  bookingId String   @unique
+  booking   Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  creativeId String
+  creative   CreativeProfile @relation(fields: [creativeId], references: [id], onDelete: Cascade)
+
+  rating    Int      // 1-5
+  comment   String?
+  createdAt DateTime @default(now())
+}
