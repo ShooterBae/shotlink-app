@@ -1,4 +1,4 @@
-# ShotLink - The Uber for Photographers & Videographers
+# ShootLink - The Uber for Photographers & Videographers
 
 A full-stack marketplace platform connecting photographers/videographers with clients for creative services.
 
