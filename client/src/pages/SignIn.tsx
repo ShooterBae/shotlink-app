@@ -28,25 +28,29 @@ export default function SignIn() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4">
+    <div style={{ background: "var(--bg-dark)", minHeight: "100vh" }} className="flex items-center justify-center py-12 px-4">
       <div className="w-full max-w-md">
         <div className="card">
-          <h2 className="text-3xl font-bold text-center mb-2">Welcome Back</h2>
-          <p className="text-center text-gray-600 mb-6">Sign in to your ShotLink account</p>
+          <div className="text-center mb-8">
+            <h2 className="text-3xl font-bold mb-2">Welcome Back</h2>
+            <p style={{ color: "var(--text-secondary)" }}>Sign in to your ShotLink account</p>
+          </div>
 
           {error && (
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6 flex gap-3">
-              <AlertCircle className="text-red-600 flex-shrink-0" size={20} />
-              <p className="text-red-700 text-sm">{error}</p>
+            <div style={{ background: "rgba(239, 68, 68, 0.1)", borderLeft: "4px solid #ef4444" }} className="p-4 rounded mb-6 flex gap-3">
+              <AlertCircle style={{ color: "#fca5a5", flexShrink: 0 }} size={20} />
+              <p style={{ color: "#fca5a5", fontSize: "0.9rem" }}>{error}</p>
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Email */}
             <div>
-              <label className="block text-sm font-semibold mb-2">Email</label>
+              <label style={{ color: "var(--text-secondary)", fontSize: "0.9rem" }} className="block font-semibold mb-2">
+                Email
+              </label>
               <div className="relative">
-                <Mail size={20} className="absolute left-3 top-3 text-gray-400" />
+                <Mail size={18} style={{ color: "var(--text-muted)" }} className="absolute left-3 top-3" />
                 <input
                   type="email"
                   value={email}
@@ -60,9 +64,11 @@ export default function SignIn() {
 
             {/* Password */}
             <div>
-              <label className="block text-sm font-semibold mb-2">Password</label>
+              <label style={{ color: "var(--text-secondary)", fontSize: "0.9rem" }} className="block font-semibold mb-2">
+                Password
+              </label>
               <div className="relative">
-                <Lock size={20} className="absolute left-3 top-3 text-gray-400" />
+                <Lock size={18} style={{ color: "var(--text-muted)" }} className="absolute left-3 top-3" />
                 <input
                   type="password"
                   value={password}
@@ -84,12 +90,14 @@ export default function SignIn() {
             </button>
           </form>
 
-          <p className="text-center text-gray-600 mt-6">
-            Don't have an account?{" "}
-            <Link to="/signup" className="text-purple-600 font-semibold hover:underline">
-              Sign Up
-            </Link>
-          </p>
+          <div style={{ borderTop: "1px solid var(--border-color)", marginTop: "1.5rem", paddingTop: "1.5rem", textAlign: "center" }}>
+            <p style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>
+              Don't have an account?{" "}
+              <Link to="/signup" style={{ color: "var(--purple-primary)" }} className="hover:underline">
+                Sign Up
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
     </div>

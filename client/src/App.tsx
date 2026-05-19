@@ -9,6 +9,7 @@ import CreativeProfile from "./pages/CreativeProfile";
 import CreativeDashboard from "./pages/CreativeDashboard";
 import ClientDashboard from "./pages/ClientDashboard";
 import BookingFlow from "./pages/BookingFlow";
+import Pricing from "./pages/Pricing";
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
@@ -23,10 +24,11 @@ function AppContent() {
   const { user } = useAuth();
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div style={{ background: "var(--bg-dark)" }}>
       <Navbar />
       <Routes>
         <Route path="/" element={<Landing />} />
+        <Route path="/pricing" element={<Pricing />} />
         <Route path="/signup" element={!user ? <SignUp /> : <Navigate to="/" />} />
         <Route path="/signin" element={!user ? <SignIn /> : <Navigate to="/" />} />
         <Route path="/discovery" element={<Discovery />} />

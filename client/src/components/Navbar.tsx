@@ -1,105 +1,107 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
-import { Menu, X } from "lucide-react";
+import { LogOut, Menu, X } from "lucide-react";
 import { useState } from "react";
 
 export default function Navbar() {
   const { user, logout } = useAuth();
-  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
 
   const handleLogout = () => {
     logout();
-    navigate("/");
   };
 
   return (
-    <nav className="bg-white border-b border-gray-200 sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center text-white font-bold">
-              S
-            </div>
-            <span className="font-bold text-xl text-gray-900">ShotLink</span>
-          </Link>
-
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-8">
-            <Link to="/discovery" className="text-gray-700 hover:text-purple-600 transition">
-              Find Creatives
-            </Link>
-
-            {user ? (
-              <>
-                <span className="text-sm text-gray-600">Welcome, {user.name}</span>
-                <Link
-                  to={user.role === "creative" ? "/dashboard/creative" : "/dashboard/client"}
-                  className="text-gray-700 hover:text-purple-600 transition"
-                >
-                  Dashboard
-                </Link>
-                <button onClick={handleLogout} className="btn-secondary text-sm">
-                  Logout
-                </button>
-              </>
-            ) : (
-              <>
-                <Link to="/signin" className="btn-secondary text-sm">
-                  Sign In
-                </Link>
-                <Link to="/signup" className="btn-primary text-sm">
-                  Get Started
-                </Link>
-              </>
-            )}
+    <nav style={{ background: "var(--bg-card)", borderBottom: "1px solid var(--border-color)" }} className="sticky top-0 z-50">
+      <div className="container flex items-center justify-between h-20">
+        {/* Logo */}
+        <Link to="/" className="flex items-center gap-2">
+          <div className="text-2xl font-bold">
+            <span className="text-gradient">ShotLink</span>
+            <div className="text-xs text-text-muted">by Big Hazzard</div>
           </div>
+        </Link>
 
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+        {/* Desktop Menu */}
+        <div className="hidden md:flex items-center gap-8">
+          {user ? (
+            <>
+              <Link to="/discovery" style={{ color: "var(--text-secondary)" }} className="hover:text-purple-400 transition">
+                Browse
+              </Link>
+              <Link
+                to={user.role === "creative" ? "/dashboard/creative" : "/dashboard/client"}
+                style={{ color: "var(--text-secondary)" }}
+                className="hover:text-purple-400 transition"
+              >
+                Dashboard
+              </Link>
+              <button
+                onClick={handleLogout}
+                className="btn-secondary flex items-center gap-2"
+              >
+                <LogOut size={16} />
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/signin" style={{ color: "var(--text-secondary)" }} className="hover:text-purple-400 transition">
+                Sign In
+              </Link>
+              <Link to="/signup" className="btn-primary">
+                Sign Up
+              </Link>
+            </>
+          )}
         </div>
 
-        {/* Mobile Menu */}
-        {isOpen && (
-          <div className="md:hidden pb-4 space-y-2">
-            <Link to="/discovery" className="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded">
-              Find Creatives
-            </Link>
+        {/* Mobile Menu Button */}
+        <button
+          className="md:hidden"
+          onClick={() => setIsOpen(!isOpen)}
+          style={{ color: "var(--text-primary)" }}
+        >
+          {isOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
+
+      {/* Mobile Menu */}
+      {isOpen && (
+        <div style={{ background: "var(--bg-darker)" }} className="md:hidden border-t border-border-color">
+          <div className="container py-4 flex flex-col gap-4">
             {user ? (
               <>
+                <Link to="/discovery" style={{ color: "var(--text-secondary)" }}>
+                  Browse
+                </Link>
                 <Link
                   to={user.role === "creative" ? "/dashboard/creative" : "/dashboard/client"}
-                  className="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded"
+                  style={{ color: "var(--text-secondary)" }}
                 >
                   Dashboard
                 </Link>
                 <button
                   onClick={handleLogout}
-                  className="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100 rounded"
+                  className="btn-secondary w-full flex items-center justify-center gap-2"
                 >
+                  <LogOut size={16} />
                   Logout
                 </button>
               </>
             ) : (
               <>
-                <Link to="/signin" className="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded">
+                <Link to="/signin" className="btn-secondary w-full text-center">
                   Sign In
                 </Link>
-                <Link to="/signup" className="block px-4 py-2 text-purple-600 font-semibold">
-                  Get Started
+                <Link to="/signup" className="btn-primary w-full text-center">
+                  Sign Up
                 </Link>
               </>
             )}
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </nav>
   );
 }
